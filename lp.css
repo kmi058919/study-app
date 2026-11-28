@@ -74,10 +74,21 @@ p { margin: 0; }
 .hero-in { padding-top: 64px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 44px; }
 .hero-text { display: flex; flex-direction: column; gap: 22px; }
 .hero-shot { margin: 0; align-self: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.hero-shot img {
-  width: min(300px, 78vw); height: auto; border-radius: 34px; border: 8px solid var(--ink);
-  box-shadow: 0 24px 50px rgba(20,33,61,.22); background: #F3F6FC;
+/* ---- iPhone 16 Pro の見本（画面 402×874pt ≒ 19.5:9） ---- */
+.iphone {
+  position: relative; width: min(300px, 76vw); padding: 9px; border-radius: 54px;
+  background: #1B1B1D; border: 2px solid #6E6C69; box-shadow: 0 28px 60px rgba(20,33,61,.25);
 }
+.iphone-screen { position: relative; aspect-ratio: 402 / 874; border-radius: 44px; overflow: hidden; background: #F3F6FC; }
+.iphone-screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.island { position: absolute; top: 2.6%; left: 50%; width: 31%; height: 3.6%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+.home-bar { position: absolute; bottom: 1%; left: 50%; width: 36%; height: 5px; transform: translateX(-50%); border-radius: 999px; background: #14213D; }
+.side-btn { position: absolute; width: 4px; background: #57565A; }
+.side-btn.action   { left: -5px; top: 17%; height: 4%;  border-radius: 3px 0 0 3px; }
+.side-btn.vol-up   { left: -5px; top: 24%; height: 8%;  border-radius: 3px 0 0 3px; }
+.side-btn.vol-down { left: -5px; top: 34%; height: 8%;  border-radius: 3px 0 0 3px; }
+.side-btn.power    { right: -5px; top: 28%; height: 12%; border-radius: 0 3px 3px 0; }
+.side-btn.camera   { right: -4px; top: 58%; height: 7%;  border-radius: 0 2px 2px 0; width: 3px; background: #47464A; }
 .hero-shot figcaption { font-size: 13px; color: var(--muted); }
 .hero h1 { font-size: clamp(38px, 7vw, 64px); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -118,11 +129,52 @@ p { margin: 0; }
 .steps p { color: var(--muted); font-size: 15px; }
 
 /* ---- 料金 ---- */
-.plans { display: grid; gap: 16px; margin-top: 28px; }
-.plan { border: 1px solid var(--line); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 8px; }
-.plan .price { font-size: 15px; color: var(--ink-2); }
-.plan .price b { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 34px; color: var(--ink); margin-right: 4px; }
-.plan p:last-child { color: var(--muted); font-size: 14px; }
+.scroll-hint { display: flex; align-items: center; gap: 6px; margin: 22px 0 12px; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.scroll-hint svg { color: var(--accent-text); }
+.plans-scroll {
+  display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 20px; margin: 0 -4px;
+  overscroll-behavior-x: contain; outline: none; border-radius: 24px;
+}
+.plans-scroll:focus-visible { outline: 3px solid #9DB6EE; }
+.plan {
+  flex: 0 0 min(420px, 86%); scroll-snap-align: start; display: flex; flex-direction: column; gap: 16px;
+  padding: 30px 26px; border-radius: 24px; background: #fff; border: 1px solid #D5DEF2;
+}
+.plan.featured { border: 2px solid var(--accent); padding: 29px 25px; }
+.plan-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.plan-head h3 { display: flex; align-items: center; gap: 8px; font-size: 19px; }
+.plan-head h3 svg { color: var(--accent-text); }
+.tag { padding: 3px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-size: 13px; font-weight: 700; }
+.tag.solid { background: var(--accent); color: #fff; }
+.plan .price { font-size: 15px; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.plan .price b { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 44px; line-height: 1; color: var(--ink); }
+.sub-price { flex-basis: 100%; font-size: 14px; color: var(--muted); }
+.plan .desc { font-size: 15px; color: var(--muted); }
+.feat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+.feat li { display: flex; gap: 8px; align-items: flex-start; }
+.chk { color: var(--accent-text); margin-top: 3px; stroke-width: 2.6; }
+.plan .btn { margin-top: auto; }
+.calc { display: flex; flex-direction: column; gap: 8px; }
+.calc label { font-weight: 700; font-size: 15px; }
+.calc input { min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #B8C3D9; font: inherit; font-size: 16px; color: var(--ink); background: #fff; }
+.calc-result { padding: 14px 16px; border-radius: 14px; background: var(--alt); font-size: 14px; color: var(--ink-2); }
+.calc-result.error { background: #FDF0E7; color: #8A3A0B; }
+.calc-row { display: flex; justify-content: space-between; gap: 12px; }
+.calc-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px; padding-top: 10px; border-top: 1px solid #D5DEF2; color: var(--ink); font-weight: 700; }
+.calc-total b { font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 30px; }
+.note { margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+/* ---- このサービスの目的・こんな人に ---- */
+.prose { display: flex; flex-direction: column; gap: 16px; font-size: 17px; color: var(--ink-2); }
+.points { display: grid; gap: 12px; margin-top: 28px; }
+.point { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border-radius: 18px; background: var(--alt); }
+.point-icon { width: 42px; height: 42px; border-radius: 12px; background: #fff; color: var(--accent-text); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.point div { display: flex; flex-direction: column; line-height: 1.5; }
+.point span { font-size: 14px; color: var(--muted); }
+.who-grid { display: grid; gap: 16px; }
+.who { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 20px; background: var(--alt); }
+.who svg { width: 28px; height: 28px; color: var(--accent-text); }
+.who p { color: var(--muted); font-size: 15px; }
 
 /* ---- アコーディオン ---- */
 .accordion { display: flex; flex-direction: column; gap: 10px; }
@@ -168,13 +220,32 @@ p { margin: 0; }
   .hamburger, .drawer, .drawer-backdrop { display: none !important; }
   .hero-in { padding-top: 88px; padding-bottom: 96px; flex-direction: row; align-items: center; justify-content: space-between; }
   .hero-text { flex: 1 1 0; }
-  .hero-shot img { width: 320px; }
+  .iphone { width: 320px; }
   .slide { flex-basis: calc((100% - 32px) / 3); }
-  .steps, .plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .who-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .section { padding: 112px 0; }
 }
 
+/* ---- 3Dスクロール（スクロールに合わせて立体的に起き上がる） ---- */
+@keyframes phoneFlat {
+  from { transform: perspective(1400px) rotateX(24deg) rotateY(-22deg) rotateZ(4deg) scale(.92); }
+  to   { transform: perspective(1400px) rotateX(0) rotateY(0) rotateZ(0) scale(1); }
+}
+@keyframes rise3d {
+  from { opacity: 0; transform: perspective(1000px) rotateX(38deg) translateY(80px) scale(.94); }
+  to   { opacity: 1; transform: perspective(1000px) rotateX(0) translateY(0) scale(1); }
+}
+@keyframes headIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  .tilt-phone { transform-origin: 50% 60%; animation: phoneFlat linear both; animation-timeline: scroll(root block); animation-range: 0px 480px; }
+  .rise { transform-origin: 50% 100%; animation: rise3d linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  .head-in { animation: headIn linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .tilt-phone, .rise, .head-in { animation: none !important; }
   html, .carousel-track { scroll-behavior: auto; }
   .drawer, .modal[open] { animation: none; }
   .hamburger span, .dot::before, .accordion summary::after { transition: none; }

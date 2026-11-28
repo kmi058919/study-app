@@ -1,5 +1,5 @@
 // オフラインでも開けるように、アプリのファイルを端末に保存しておく
-const CACHE = 'study-app-v0.3.2';
+const CACHE = 'study-app-v0.3.3';
 const FILES = ['./', './index.html', './lp.css', './lp.js', './app.html', './styles.css', './plan.js', './app.js', './auth.js', './firebase-config.js', './manifest.webmanifest', './icon.svg', './images/app-today.webp', './images/feature-tasks.svg', './images/feature-reschedule.svg', './images/feature-pin.svg', './images/feature-footprints.svg', './images/feature-scan.svg'];
 
 self.addEventListener('install', e => {

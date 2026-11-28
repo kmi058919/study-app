@@ -102,6 +102,63 @@
     updateDots();
   });
 
+  // ---- ページ内リンク: ゆっくり動き出して加速し、着く前にゆっくり止まるスクロール ----
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  function smoothTo(target) {
+    const root = document.documentElement;
+    const header = document.querySelector('.header');
+    const offset = (header ? header.offsetHeight : 0) + 12;
+    const start = window.scrollY;
+    const end = Math.max(0, target.getBoundingClientRect().top + start - (target.id === 'top' ? 0 : offset));
+    const dist = end - start;
+    if (reduce() || Math.abs(dist) < 2) { window.scrollTo(0, end); return; }
+    const dur = Math.min(1200, Math.max(550, Math.abs(dist) * 0.35));
+    const prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    const t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, start + dist * ease(p));
+      if (p < 1) requestAnimationFrame(step); else root.style.scrollBehavior = prev;
+    };
+    requestAnimationFrame(step);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').length < 2) return;
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    // メニューを閉じてから動かす
+    requestAnimationFrame(() => smoothTo(target));
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+
+  // ---- 受験までプランの料金計算（だいたいの目安） ----
+  const examInput = document.getElementById('examDate');
+  if (examInput) {
+    const result = examInput.parentElement.querySelector('.calc-result');
+    const pad = n => String(n).padStart(2, '0');
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    examInput.min = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    examInput.addEventListener('input', () => {
+      result.classList.remove('error');
+      if (!examInput.value) { result.textContent = '試験日を選ぶと、料金を自動で計算します。'; return; }
+      const [y, m, d] = examInput.value.split('-').map(Number);
+      const days = Math.round((new Date(y, m - 1, d) - now) / 86400000);
+      if (days <= 0) { result.classList.add('error'); result.textContent = '今日より後の日付を選んでください。'; return; }
+      const months = Math.max(1, Math.ceil(days / 30));
+      const rate = months >= 12 ? 1080 : months >= 6 ? 1180 : months >= 3 ? 1330 : 1480;
+      const total = Math.round(months * rate / 10) * 10;
+      const yen = n => n.toLocaleString('ja-JP');
+      result.innerHTML =
+        '<div class="calc-row"><span>試験まで</span><span>約' + days + '日（' + months + 'か月分）</span></div>' +
+        '<div class="calc-row"><span>1か月あたり</span><span>約' + yen(rate) + '円</span></div>' +
+        '<div class="calc-total"><span>お支払い合計</span><span><b>' + yen(total) + '</b> 円</span></div>';
+    });
+  }
+
   // ---- モーダル ----
   document.querySelectorAll('[data-open-modal]').forEach(btn => {
     btn.addEventListener('click', () => {
