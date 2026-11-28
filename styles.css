@@ -17,12 +17,17 @@
 }
 
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+/* 端まで引っぱったときに画面全体がずれないようにする */
+html, body { overscroll-behavior-y: none; }
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--bg); }
 button, input, select { font: inherit; color: inherit; }
 
 .app {
   max-width: 480px;
   min-height: 100vh;
+  min-height: 100dvh; /* スマホのアドレスバーの出入りで高さが変わらないように */
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -173,7 +178,9 @@ form { display: flex; flex-direction: column; gap: 14px; }
 
 /* タブ */
 .tabs {
-  position: sticky; bottom: 0;
+  /* スマホでは画面の下に固定（スクロールしても動かない） */
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+  max-width: 480px; margin: 0 auto;
   display: flex; justify-content: space-around;
   padding: 8px 8px max(10px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--line); background: #fff;
@@ -184,5 +191,136 @@ form { display: flex; flex-direction: column; gap: 14px; }
   font-size: 11px; color: var(--muted);
 }
 .tab[aria-current="page"] { color: var(--accent-text); font-weight: 700; }
+
+@media (max-width: 899px) {
+  .view { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+
+/* ---- スケルトンスクリーン ---- */
+.skeleton { display: flex; flex-direction: column; gap: 14px; }
+.sk {
+  border-radius: 12px;
+  background: linear-gradient(90deg, #E3E8F2 0%, #EEF2F8 40%, #E3E8F2 80%);
+  background-size: 300% 100%;
+  animation: sk-shine 1.4s ease-in-out infinite;
+}
+.sk-line { width: 100%; }
+.sk-card { height: 68px; border-radius: var(--radius); }
+@keyframes sk-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* ---- スワイプできる教材カード ---- */
+.swipe { position: relative; list-style: none; border-radius: var(--radius); overflow: hidden; }
+.swipe .bg {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 22px; font-size: 13px; font-weight: 700; color: #fff; border-radius: var(--radius);
+}
+.swipe .bg span { display: flex; align-items: center; gap: 8px; }
+.swipe .bg .del { margin-left: auto; }
+.swipe.to-pin .bg { background: var(--accent); }
+.swipe.to-del .bg { background: #B4400F; }
+.swipe.to-pin .bg .del, .swipe.to-del .bg .pin { visibility: hidden; }
+.swipe .fg { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.swipe .fg.animate { transition: transform .22s ease; }
+.pin-mark { width: 16px; height: 16px; color: var(--accent-text); margin-right: 4px; vertical-align: -2px; }
+.book .name { display: inline-flex; align-items: center; }
+.book.pinned { border-color: #BFD0F5; }
+.hint-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.hint-row svg { width: 16px; height: 16px; }
+.icon-btn {
+  width: 44px; height: 44px; margin: -10px -10px -10px 0; border: none; background: none; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; color: var(--muted);
+}
+.icon-btn[aria-pressed="true"] { color: var(--accent-text); }
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* ---- 元に戻す通知 ---- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 18px; border-radius: 999px;
+  background: var(--ink); color: #fff; font-size: 14px; box-shadow: 0 6px 20px rgba(20,33,61,.25); z-index: 10;
+  width: max-content; max-width: min(440px, calc(100% - 32px)); line-height: 1.5;
+}
+.toast span { flex: 1; min-width: 0; }
+.toast button { flex-shrink: 0; white-space: nowrap; min-height: 40px; padding: 0 14px; border-radius: 999px; border: none; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+
+/* ---- 2列のレイアウト（PCで使う。スマホでは1列） ---- */
+.today-grid { display: flex; flex-direction: column; gap: 16px; }
+.today-grid .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.side-week { display: none; }
+
+/* ---- PC・タブレット横向き（幅900px以上） ---- */
+@media (min-width: 900px) {
+  .app { max-width: 1180px; flex-direction: row; align-items: flex-start; }
+  .tabs {
+    order: -1; position: sticky; top: 0; left: auto; right: auto; bottom: auto; margin: 0; max-width: none;
+    height: 100vh; height: 100dvh; width: 220px; flex-shrink: 0;
+    flex-direction: column; justify-content: flex-start; gap: 4px;
+    padding: 32px 14px; border-top: none; border-right: 1px solid var(--line); background: transparent;
+  }
+  .tab {
+    flex-direction: row; justify-content: flex-start; gap: 12px; width: 100%;
+    min-height: 48px; padding: 0 16px; border-radius: 12px; font-size: 15px;
+  }
+  .tab:hover { background: #E9EDF5; }
+  .tab[aria-current="page"] { background: var(--accent-soft); }
+  .view { padding: 40px 48px 56px; gap: 20px; min-width: 0; }
+  h1 { font-size: 34px; }
+  .today-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+  .today-grid aside { position: sticky; top: 40px; }
+  .today-grid aside .mini-stats { flex-direction: column; }
+  .side-week { display: flex; }
+  .task { padding: 12px 18px; }
+  .books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .view > .btn { align-self: flex-start; padding: 0 28px; }
+  form, .form-wrap { max-width: 600px; }
+  .foot-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .toast { bottom: 32px; }
+}
+
+/* ---- ログイン ---- */
+.login { display: flex; flex-direction: column; gap: 18px; padding-top: 8vh; max-width: 440px; }
+.login-icon { border-radius: 18px; }
+.google-btn { width: 100%; }
+
+/* ---- 用途のラジオボタン ---- */
+fieldset { border: none; margin: 0; padding: 0; min-width: 0; }
+legend { font-size: 13px; font-weight: 700; padding: 0; margin-bottom: 6px; }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.choices legend { grid-column: 1 / -1; }
+.choice {
+  position: relative; display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px; min-height: 64px; border-radius: 14px; border: 1px solid #C9D3E8; background: #fff; cursor: pointer;
+}
+.choice input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex-shrink: 0; }
+.choice-body { display: flex; flex-direction: column; line-height: 1.4; }
+.choice-body b { font-size: 15px; }
+.choice-body span { font-size: 12px; color: var(--muted); }
+.choice:has(input:checked) { border: 2px solid var(--accent); padding: 11px; background: var(--accent-soft); }
+.choice:has(input:focus-visible) { outline: 3px solid #9DB6EE; outline-offset: 2px; }
+
+/* ---- アカウント ---- */
+.account { display: flex; align-items: center; gap: 14px; }
+.account .who { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.5; }
+.account .who .sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.avatar { width: 48px; height: 48px; border-radius: 999px; object-fit: cover; flex-shrink: 0; }
+.avatar-empty { display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent-text); font-weight: 700; font-size: 18px; }
+
+/* ---- モーダル ---- */
+.modal {
+  border: none; border-radius: 20px; padding: 0; width: min(400px, calc(100% - 32px));
+  box-shadow: 0 20px 50px rgba(20,33,61,.3); color: var(--ink);
+}
+.modal::backdrop { background: rgba(20, 33, 61, .45); }
+.modal-box { padding: 22px; gap: 12px; }
+.modal-box h2 { font-size: 18px; }
+.modal-box p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink-2); }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+.btn.danger-solid { background: #B4400F; }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk { animation: none; }
+  .swipe .fg.animate { transition: none; }
+}
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

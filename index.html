@@ -3,37 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F3F6FC">
-  <title>今日やること</title>
-  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="手元の教材を登録するだけで、試験日から逆算して今日やることを決める学習計画アプリ。">
+  <title>今日やること | 新しい学びを、今日の一歩から。</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="lp.css">
 </head>
 <body>
-  <div class="app">
-    <main id="view" class="view" tabindex="-1"></main>
-    <nav id="tabs" class="tabs" aria-label="メインタブ" hidden>
-      <button type="button" class="tab" data-tab="today">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>
-        今日
+  <a class="skip" href="#main">本文へ移動</a>
+
+  <!-- ヘッダー（スマホではハンバーガーメニュー） -->
+  <header class="header">
+    <div class="wrap header-in">
+      <a href="#top" class="logo"><img src="icon.svg" alt="" width="32" height="32"><span>今日やること</span></a>
+      <nav class="nav-desktop" aria-label="メインメニュー">
+        <a href="#features">特長</a>
+        <a href="#how">使い方</a>
+        <a href="#pricing">料金</a>
+        <a href="#faq">よくある質問</a>
+        <a href="app.html" class="btn small">ログイン</a>
+      </nav>
+      <button type="button" class="hamburger" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
       </button>
-      <button type="button" class="tab" data-tab="materials">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-        教材
-      </button>
-      <button type="button" class="tab" data-tab="footprints">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></svg>
-        足跡
-      </button>
-      <button type="button" class="tab" data-tab="settings">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        マイページ
-      </button>
-    </nav>
-  </div>
-  <script src="plan.js"></script>
-  <script src="app.js"></script>
+    </div>
+  </header>
+  <div class="drawer-backdrop" hidden></div>
+  <nav id="drawer" class="drawer" aria-label="メニュー" hidden>
+    <a href="#features">特長</a>
+    <a href="#how">使い方</a>
+    <a href="#pricing">料金</a>
+    <a href="#faq">よくある質問</a>
+    <a href="app.html" class="btn">Googleでログイン</a>
+  </nav>
+
+  <main id="main">
+    <!-- ヒーロー -->
+    <section id="top" class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-text">
+        <span class="eyebrow">高校受験・資格試験の学習計画アプリ</span>
+        <h1>新しい学びを、<br>今日の一歩から。</h1>
+        <p class="lead">塾のテキストも、学校のワークも、買った問題集も。手元の教材を登録するだけで、試験日から逆算して「今日やること」を3〜5個に絞って出します。</p>
+        <div class="hero-actions">
+          <a href="app.html" class="btn">無料ではじめる
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <button type="button" class="btn ghost" data-open-modal="how-modal">使い方を見る</button>
+        </div>
+        </div>
+        <figure class="hero-shot">
+          <img src="images/app-today.webp" width="585" height="930" alt="アプリの「今日やること」の画面。数学・英語・社会・理科のタスクがページ単位で並んでいる" fetchpriority="high">
+          <figcaption>実際のアプリの画面</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 特長（カルーセル） -->
+    <section id="features" class="section">
+      <div class="wrap">
+        <span class="eyebrow">特長</span>
+        <h2>考えるのはアプリ。<br>あなたは手を動かすだけ。</h2>
+        <div class="carousel" aria-roledescription="カルーセル" aria-label="特長">
+          <div class="carousel-track" tabindex="0">
+            <article class="slide" aria-roledescription="スライド" aria-label="1 / 5">
+              <img class="slide-img" src="images/feature-tasks.svg" alt="" width="480" height="280" loading="lazy">
+              <h3>今日やることをページ単位で</h3>
+              <p>「数学をやる」ではなく「塾テキスト p.42〜45」。迷わず始められる大きさで出します。</p>
+            </article>
+            <article class="slide" aria-roledescription="スライド" aria-label="2 / 5">
+              <img class="slide-img" src="images/feature-reschedule.svg" alt="" width="480" height="280" loading="lazy">
+              <h3>遅れても自動で組み直し</h3>
+              <p>部活や体調でできなかった日があっても大丈夫。残りを次の日から無理なく配り直します。</p>
+            </article>
+            <article class="slide" aria-roledescription="スライド" aria-label="3 / 5">
+              <img class="slide-img" src="images/feature-pin.svg" alt="" width="480" height="280" loading="lazy">
+              <h3>大事な教材はピン止め</h3>
+              <p>スワイプひとつでピン止め。優先したい教材を、毎日の計画の一番上に出します。</p>
+            </article>
+            <article class="slide" aria-roledescription="スライド" aria-label="4 / 5">
+              <img class="slide-img" src="images/feature-footprints.svg" alt="" width="480" height="280" loading="lazy">
+              <h3>足跡で、歩いた道が見える</h3>
+              <p>進んだページ数や続けた日数を「足跡」として残します。ここまで来た自分を確かめられます。</p>
+            </article>
+            <article class="slide" aria-roledescription="スライド" aria-label="5 / 5">
+              <img class="slide-img" src="images/feature-scan.svg" alt="" width="480" height="280" loading="lazy">
+              <h3>目次を撮るだけで登録<span class="soon">準備中</span></h3>
+              <p>塾オリジナルのテキストも、目次の写真から単元とページを読み取れるようにする予定です。</p>
+            </article>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="round-btn" data-dir="-1" aria-label="前の特長">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <div class="dots" role="group" aria-label="スライドを選ぶ"></div>
+            <button type="button" class="round-btn" data-dir="1" aria-label="次の特長">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 使い方 -->
+    <section id="how" class="section alt">
+      <div class="wrap">
+        <span class="eyebrow">使い方</span>
+        <h2>はじめるのは、3ステップ。</h2>
+        <ol class="steps">
+          <li><b>01</b><h3>Googleでログイン</h3><p>用途と学年・職業、試験日、1日に使える時間を選びます。</p></li>
+          <li><b>02</b><h3>教材を登録する</h3><p>手元のテキストの名前とページ数を入れます。</p></li>
+          <li><b>03</b><h3>今日の分をこなす</h3><p>出てきた「今日やること」を進めて、終わったらチェック。</p></li>
+        </ol>
+        <button type="button" class="btn ghost" data-open-modal="how-modal">くわしい使い方を見る</button>
+      </div>
+    </section>
+
+    <!-- 料金 -->
+    <section id="pricing" class="section">
+      <div class="wrap">
+        <span class="eyebrow">料金</span>
+        <h2>いまは無料で使えます。</h2>
+        <p class="lead">試作版のあいだは、すべての機能を無料で使えます。正式公開後の料金は予定です。</p>
+        <div class="plans">
+          <div class="plan"><h3>月額プラン</h3><p class="price"><b>1,480</b>円 / 月</p><p>クレジットカードで毎月自動更新。いつでも解約できます。</p></div>
+          <div class="plan"><h3>3か月プラン</h3><p class="price"><b>3,990</b>円 / 3か月</p><p>まとめて支払い。自動で更新されることはありません。</p></div>
+          <div class="plan"><h3>受験までプラン</h3><p class="price">試験日から<b>自動計算</b></p><p>期間が長いほど、1か月あたりが安くなります。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- よくある質問（アコーディオン） -->
+    <section id="faq" class="section alt">
+      <div class="wrap narrow">
+        <span class="eyebrow">よくある質問</span>
+        <h2>気になることにお答えします。</h2>
+        <div class="accordion">
+          <details>
+            <summary>塾オリジナルのテキストでも使えますか？</summary>
+            <div class="answer">はい。教材の名前と、はじめとおわりのページを入れれば使えます。ページ以外に、問題数や単語数、回数でも数えられます。</div>
+          </details>
+          <details>
+            <summary>できなかった日があったらどうなりますか？</summary>
+            <div class="answer">残った分は、次の日から締切までの日に自動で配り直します。計画を自分で立て直す必要はありません。</div>
+          </details>
+          <details>
+            <summary>どうしてGoogleでログインするのですか？</summary>
+            <div class="answer">パスワードを新しく作らなくても、すぐに始められるようにするためです。受け取るのは名前・メールアドレス・プロフィール画像だけで、Googleのパスワードがこのアプリに伝わることはありません。</div>
+          </details>
+          <details>
+            <summary>スマホとパソコンの両方で使えますか？</summary>
+            <div class="answer">どちらでも使えます。ブラウザで開くだけで、アプリのインストールは不要です。スマホではホーム画面に追加すると、アプリのように起動できます。なお、今の試作版ではデータは端末ごとに保存されます。</div>
+          </details>
+          <details>
+            <summary>資格試験の勉強にも使えますか？</summary>
+            <div class="answer">使えます。はじめに用途で「資格試験」を選ぶと、「入試」ではなく「試験」として表示します。</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最後の呼びかけ -->
+    <section class="section cta">
+      <div class="wrap narrow center">
+        <h2>新しい学びを、ここから。</h2>
+        <a href="app.html" class="btn">無料ではじめる</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <span>© 2026 今日やること（仮）</span>
+      <nav aria-label="フッターメニュー"><a href="#">利用規約</a><a href="#">プライバシーポリシー</a><a href="#">お問い合わせ</a></nav>
+    </div>
+  </footer>
+
+  <!-- 使い方のモーダル -->
+  <dialog id="how-modal" class="modal" aria-labelledby="how-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="how-title">くわしい使い方</h2>
+        <button type="button" class="round-btn" data-close-modal aria-label="閉じる">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <ol class="modal-steps">
+        <li><h3>1. ログインして、はじめの設定</h3><p>「何のために使うか」と「職業・学年」を選び、試験日と平日・休日に使える時間を入れます。</p></li>
+        <li><h3>2. 教材を登録</h3><p>「教材」タブから、名前・科目・何ページから何ページまでかを入れます。1ページにかかる時間はだいたいで大丈夫です。</p></li>
+        <li><h3>3. 今日やることをこなす</h3><p>「今日」タブに出た分を上から進め、終わったら左の丸を押します。できなかった分は自動で組み直します。</p></li>
+        <li><h3>4. 教材をスワイプ</h3><p>教材カードを右へスワイプするとピン止め、左へスワイプすると削除です。間違えて消しても「元に戻す」で戻せます。</p></li>
+      </ol>
+      <a href="app.html" class="btn">はじめる</a>
+    </div>
+  </dialog>
+
+  <script src="lp.js"></script>
 </body>
 </html>

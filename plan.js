@@ -71,8 +71,9 @@
           overdue,
         };
       })
-      // 締切を過ぎたもの → 1日の負担が大きいもの → 締切が近いもの の順
+      // ピン止め → 締切を過ぎたもの → 1日の負担が大きいもの → 締切が近いもの の順
       .sort((a, b) =>
+        (!!b.material.pinned - !!a.material.pinned) ||
         (b.overdue - a.overdue) ||
         (b.load * b.material.minPerUnit - a.load * a.material.minPerUnit) ||
         a.deadline.localeCompare(b.deadline));
@@ -190,7 +191,9 @@
     if (left === 0) return '今日の分は全部おわり！おつかれさま。';
     if (state.lastPlanDate && state.lastPlanHadLeftover) return '昨日の残りは、これからの日に組み直しておいたよ。';
     if (plan.overloaded) return '今のペースだと少しきついかも。後回しにする教材を決めてもいいよ。';
-    if (toExam <= 30 && toExam >= 0) return '入試まであと' + toExam + '日。今日の' + left + 'つで、また一歩近づくよ。';
+    const purpose = state.profile ? state.profile.purpose : 'high';
+    const word = purpose === 'cert' ? '試験' : purpose === 'school' ? 'テスト' : '入試';
+    if (toExam <= 30 && toExam >= 0) return word + 'まであと' + toExam + '日。今日の' + left + 'つで、また一歩近づくよ。';
     if (fp.streak >= 3) return fp.streak + '日連続で歩いてるね。今日もこの調子で。';
     if (isWeekend(today)) return '休みの日だね。まずは1つ目だけ始めてみよう。';
     return '今日は' + left + 'つだけ。上から順にいこう。';
