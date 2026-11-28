@@ -1,0 +1,12 @@
+{
+  "name": "今日やること",
+  "short_name": "今日やること",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F3F6FC",
+  "theme_color": "#F3F6FC",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
